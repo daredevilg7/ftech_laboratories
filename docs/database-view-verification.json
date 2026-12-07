@@ -1,0 +1,260 @@
+{
+  "accounts": {
+    "tables": [
+      {
+        "columns": [
+          {
+            "name": "id",
+            "not_null": true,
+            "primary_key": true,
+            "type": "INTEGER"
+          },
+          {
+            "name": "external_id",
+            "not_null": true,
+            "primary_key": false,
+            "type": "VARCHAR(96)"
+          },
+          {
+            "name": "owner_reference",
+            "not_null": true,
+            "primary_key": false,
+            "type": "VARCHAR(96)"
+          },
+          {
+            "name": "currency",
+            "not_null": true,
+            "primary_key": false,
+            "type": "VARCHAR(3)"
+          },
+          {
+            "name": "status",
+            "not_null": true,
+            "primary_key": false,
+            "type": "VARCHAR(10)"
+          },
+          {
+            "name": "allow_overdraft",
+            "not_null": true,
+            "primary_key": false,
+            "type": "BOOLEAN"
+          }
+        ],
+        "name": "accounts",
+        "row_count": 10
+      }
+    ]
+  },
+  "ledger": {
+    "tables": [
+      {
+        "columns": [
+          {
+            "name": "id",
+            "not_null": true,
+            "primary_key": true,
+            "type": "INTEGER"
+          },
+          {
+            "name": "operation_id",
+            "not_null": true,
+            "primary_key": false,
+            "type": "INTEGER"
+          },
+          {
+            "name": "account_id",
+            "not_null": true,
+            "primary_key": false,
+            "type": "VARCHAR(64)"
+          },
+          {
+            "name": "direction",
+            "not_null": true,
+            "primary_key": false,
+            "type": "VARCHAR(6)"
+          },
+          {
+            "name": "amount_minor",
+            "not_null": true,
+            "primary_key": false,
+            "type": "INTEGER"
+          },
+          {
+            "name": "currency",
+            "not_null": true,
+            "primary_key": false,
+            "type": "VARCHAR(3)"
+          }
+        ],
+        "name": "entries",
+        "row_count": 20
+      },
+      {
+        "columns": [
+          {
+            "name": "id",
+            "not_null": true,
+            "primary_key": true,
+            "type": "INTEGER"
+          },
+          {
+            "name": "operation_key",
+            "not_null": true,
+            "primary_key": false,
+            "type": "VARCHAR(128)"
+          },
+          {
+            "name": "payload",
+            "not_null": true,
+            "primary_key": false,
+            "type": "VARCHAR"
+          },
+          {
+            "name": "status",
+            "not_null": true,
+            "primary_key": false,
+            "type": "VARCHAR(10)"
+          },
+          {
+            "name": "error_code",
+            "not_null": false,
+            "primary_key": false,
+            "type": "VARCHAR(64)"
+          }
+        ],
+        "name": "operations",
+        "row_count": 15
+      }
+    ]
+  },
+  "transfers": {
+    "tables": [
+      {
+        "columns": [
+          {
+            "name": "id",
+            "not_null": true,
+            "primary_key": true,
+            "type": "INTEGER"
+          },
+          {
+            "name": "transfer_id",
+            "not_null": true,
+            "primary_key": false,
+            "type": "INTEGER"
+          },
+          {
+            "name": "from_status",
+            "not_null": false,
+            "primary_key": false,
+            "type": "VARCHAR(12)"
+          },
+          {
+            "name": "to_status",
+            "not_null": true,
+            "primary_key": false,
+            "type": "VARCHAR(12)"
+          },
+          {
+            "name": "error_code",
+            "not_null": false,
+            "primary_key": false,
+            "type": "VARCHAR(64)"
+          },
+          {
+            "name": "correlation_id",
+            "not_null": true,
+            "primary_key": false,
+            "type": "VARCHAR(64)"
+          },
+          {
+            "name": "created_at",
+            "not_null": true,
+            "primary_key": false,
+            "type": "VARCHAR(40)"
+          }
+        ],
+        "name": "status_audit",
+        "row_count": 20
+      },
+      {
+        "columns": [
+          {
+            "name": "id",
+            "not_null": true,
+            "primary_key": true,
+            "type": "INTEGER"
+          },
+          {
+            "name": "idempotency_key",
+            "not_null": true,
+            "primary_key": false,
+            "type": "VARCHAR(96)"
+          },
+          {
+            "name": "payload",
+            "not_null": true,
+            "primary_key": false,
+            "type": "VARCHAR"
+          },
+          {
+            "name": "source_account_id",
+            "not_null": true,
+            "primary_key": false,
+            "type": "INTEGER"
+          },
+          {
+            "name": "destination_account_id",
+            "not_null": true,
+            "primary_key": false,
+            "type": "INTEGER"
+          },
+          {
+            "name": "amount_minor",
+            "not_null": true,
+            "primary_key": false,
+            "type": "INTEGER"
+          },
+          {
+            "name": "currency",
+            "not_null": true,
+            "primary_key": false,
+            "type": "VARCHAR(3)"
+          },
+          {
+            "name": "status",
+            "not_null": true,
+            "primary_key": false,
+            "type": "VARCHAR(12)"
+          },
+          {
+            "name": "error_code",
+            "not_null": false,
+            "primary_key": false,
+            "type": "VARCHAR(64)"
+          },
+          {
+            "name": "posting_started",
+            "not_null": true,
+            "primary_key": false,
+            "type": "BOOLEAN"
+          }
+        ],
+        "name": "transfers",
+        "row_count": 10
+      }
+    ]
+  },
+  "pagination": {
+    "rows": 1,
+    "offset": 1,
+    "total": 20
+  },
+  "snapshot_upload": {
+    "bytes": 20480,
+    "filename": "transfers.db",
+    "transfers_count": 10,
+    "uploaded_rows_total": 10
+  },
+  "services_after": "accounts, ledger, transfers are healthy"
+}

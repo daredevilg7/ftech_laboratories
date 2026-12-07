@@ -1,0 +1,22 @@
+flowchart LR
+  C[Клиент / scripts/demo.py]
+  W[Web API panel :8080 / no DB]
+  A[Accounts / Flask :8001]
+  T[Transfers / Flask :8003]
+  L[Ledger / Flask :8002]
+  DA[(accounts.db)]
+  DT[(transfers.db)]
+  DL[(ledger.db)]
+  C --> A
+  C --> W
+  W --> A
+  W --> T
+  W --> L
+  C --> T
+  C -->|баланс, история| L
+  T -->|проверка счетов| A
+  T -->|проводка / квитанция| L
+  L -->|проверка счетов| A
+  A --> DA
+  T --> DT
+  L --> DL

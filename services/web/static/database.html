@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Просмотр SQLite</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/assets/style.css">
+  <link rel="stylesheet" href="/assets/database.css">
+  <script src="/assets/hints.js" defer></script>
+  <script src="/assets/database.js" defer></script>
+</head>
+<body>
+<header><h1>Базы данных</h1><a href="/">Методы API</a></header>
+<div class="sources">
+  <form id="live-form"><label for="live-source">База работающего сервиса</label><div class="source-row"><select id="live-source"><option value="accounts">Accounts — accounts.db</option><option value="ledger" selected>Ledger — ledger.db</option><option value="transfers">Transfers — transfers.db</option></select><button type="submit">Открыть</button><button type="button" id="download">Скачать снимок</button></div></form>
+  <form id="file-form"><label for="database-file">Или SQLite-файл с компьютера</label><div class="source-row"><input id="database-file" type="file" multiple required><button type="submit">Открыть файл</button></div><small>Можно выбрать .db вместе с соответствующим -wal. Файлы открываются локально, только для чтения.</small></form>
+</div>
+<p id="source-info">Загрузка…</p>
+<div id="message" role="status" hidden></div>
+<main>
+  <nav id="tables" aria-label="Таблицы базы данных"></nav>
+  <section class="content">
+    <div class="table-heading"><h2 id="table-title">Таблица</h2><button id="refresh" type="button">Обновить</button></div>
+    <div class="table-scroll data-scroll"><table id="data-table"><thead></thead><tbody></tbody></table></div>
+    <div class="pager"><span id="row-count"></span><div><button type="button" id="previous" disabled>Назад</button><button type="button" id="next" disabled>Далее</button></div></div>
+    <details><summary>Структура таблицы</summary><div class="table-scroll"><table id="schema-table"><thead><tr><th title="Название поля в таблице.">Столбец</th><th title="Какие данные хранит поле: INTEGER — целое число, TEXT — текст.">Тип</th><th title="Запрещено ли пустое значение NULL: «да» — значение обязательно.">NOT NULL</th><th title="Является ли поле основным ключом, по которому различают записи таблицы.">PRIMARY KEY</th></tr></thead><tbody></tbody></table></div></details>
+  </section>
+</main>
+</body>
+</html>

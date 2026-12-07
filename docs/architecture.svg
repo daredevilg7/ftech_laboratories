@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE svg
+  PUBLIC '-//W3C//DTD SVG 1.0//EN'
+  'http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd'>
+<svg width="480" height="250" preserveAspectRatio="xMinYMin meet" viewBox="0 0 480 250" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<title>...</title>
+	<desc>...</desc>
+	<clipPath id="clip">
+		<rect x="0" y="0" width="480" height="250"/>
+	</clipPath>
+	<g id="group" transform="scale(1,-1) translate(0,-250)" style="clip-path: url(#clip)">
+		<g transform="">
+			<rect x="5" y="106" width="95" height="56" rx="6" ry="6" style="stroke: rgb(12%,35%,55%); stroke-linecap: butt; stroke-width: 0.8; fill: rgb(92%,95%,97%); fill-rule: evenodd;"/>
+			<text x="33.193603515625" y="137.0" style="font-family: ReportBold; font-size: 11px;fill: rgb(9%,16%,25%); stroke:none;" transform="translate(0,274) scale(1,-1)">Клиент</text>
+			<text x="23.380859375" y="118" style="font-family: Report; font-size: 8px;fill: rgb(32%,39%,45%); stroke:none;" transform="translate(0,236) scale(1,-1)">HTTP / demo.py</text>
+			<rect x="178" y="187" width="138" height="55" rx="6" ry="6" style="stroke: rgb(12%,35%,55%); stroke-linecap: butt; stroke-width: 0.8; fill: rgb(92%,95%,97%); fill-rule: evenodd;"/>
+			<text x="206.34619140625" y="217.5" style="font-family: ReportBold; font-size: 11px;fill: rgb(9%,16%,25%); stroke:none;" transform="translate(0,435) scale(1,-1)">Accounts :8001</text>
+			<text x="218.4375" y="199" style="font-family: Report; font-size: 8px;fill: rgb(32%,39%,45%); stroke:none;" transform="translate(0,398) scale(1,-1)">счета и валюта</text>
+			<rect x="178" y="105" width="138" height="55" rx="6" ry="6" style="stroke: rgb(12%,35%,55%); stroke-linecap: butt; stroke-width: 0.8; fill: rgb(92%,95%,97%); fill-rule: evenodd;"/>
+			<text x="206.338134765625" y="135.5" style="font-family: ReportBold; font-size: 11px;fill: rgb(9%,16%,25%); stroke:none;" transform="translate(0,271) scale(1,-1)">Transfers :8003</text>
+			<text x="212.23046875" y="117" style="font-family: Report; font-size: 8px;fill: rgb(32%,39%,45%); stroke:none;" transform="translate(0,234) scale(1,-1)">запросы и статусы</text>
+			<rect x="178" y="23" width="138" height="55" rx="6" ry="6" style="stroke: rgb(12%,35%,55%); stroke-linecap: butt; stroke-width: 0.8; fill: rgb(92%,95%,97%); fill-rule: evenodd;"/>
+			<text x="213.068115234375" y="53.5" style="font-family: ReportBold; font-size: 11px;fill: rgb(9%,16%,25%); stroke:none;" transform="translate(0,107) scale(1,-1)">Ledger :8002</text>
+			<text x="211.162109375" y="35" style="font-family: Report; font-size: 8px;fill: rgb(32%,39%,45%); stroke:none;" transform="translate(0,70) scale(1,-1)">проводки и остатки</text>
+			<rect x="367" y="187" width="108" height="55" rx="6" ry="6" style="stroke: rgb(12%,35%,55%); stroke-linecap: butt; stroke-width: 0.8; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="388.60693359375" y="217.5" style="font-family: ReportBold; font-size: 11px;fill: rgb(9%,16%,25%); stroke:none;" transform="translate(0,435) scale(1,-1)">accounts.db</text>
+			<text x="386.642578125" y="199" style="font-family: Report; font-size: 8px;fill: rgb(32%,39%,45%); stroke:none;" transform="translate(0,398) scale(1,-1)">отдельный volume</text>
+			<path d="M 316,215 L 367,215 Z" style="stroke: rgb(12%,35%,55%); stroke-linecap: butt; stroke-width: 1.1;"/>
+			<polygon points="367 215, 360.5526 217.7259, 360.5526 212.2741" style="stroke: rgb(12%,35%,55%); stroke-linecap: butt; stroke-width: 1; fill: rgb(12%,35%,55%); fill-rule: evenodd;"/>
+			<rect x="367" y="105" width="108" height="55" rx="6" ry="6" style="stroke: rgb(12%,35%,55%); stroke-linecap: butt; stroke-width: 0.8; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="389.2138671875" y="135.5" style="font-family: ReportBold; font-size: 11px;fill: rgb(9%,16%,25%); stroke:none;" transform="translate(0,271) scale(1,-1)">transfers.db</text>
+			<text x="386.642578125" y="117" style="font-family: Report; font-size: 8px;fill: rgb(32%,39%,45%); stroke:none;" transform="translate(0,234) scale(1,-1)">отдельный volume</text>
+			<path d="M 316,133 L 367,133 Z" style="stroke: rgb(12%,35%,55%); stroke-linecap: butt; stroke-width: 1.1;"/>
+			<polygon points="367 133, 360.5526 135.7259, 360.5526 130.2741" style="stroke: rgb(12%,35%,55%); stroke-linecap: butt; stroke-width: 1; fill: rgb(12%,35%,55%); fill-rule: evenodd;"/>
+			<rect x="367" y="23" width="108" height="55" rx="6" ry="6" style="stroke: rgb(12%,35%,55%); stroke-linecap: butt; stroke-width: 0.8; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="396.247314453125" y="53.5" style="font-family: ReportBold; font-size: 11px;fill: rgb(9%,16%,25%); stroke:none;" transform="translate(0,107) scale(1,-1)">ledger.db</text>
+			<text x="386.642578125" y="35" style="font-family: Report; font-size: 8px;fill: rgb(32%,39%,45%); stroke:none;" transform="translate(0,70) scale(1,-1)">отдельный volume</text>
+			<path d="M 316,51 L 367,51 Z" style="stroke: rgb(12%,35%,55%); stroke-linecap: butt; stroke-width: 1.1;"/>
+			<polygon points="367 51, 360.5526 53.72593, 360.5526 48.27407" style="stroke: rgb(12%,35%,55%); stroke-linecap: butt; stroke-width: 1; fill: rgb(12%,35%,55%); fill-rule: evenodd;"/>
+			<path d="M 100,150 L 178,214 Z" style="stroke: rgb(12%,35%,55%); stroke-linecap: butt; stroke-width: 1.1;"/>
+			<polygon points="178 214, 171.2866 212.0176, 174.7448 207.8029" style="stroke: rgb(12%,35%,55%); stroke-linecap: butt; stroke-width: 1; fill: rgb(12%,35%,55%); fill-rule: evenodd;"/>
+			<path d="M 100,134 L 178,134 Z" style="stroke: rgb(12%,35%,55%); stroke-linecap: butt; stroke-width: 1.1;"/>
+			<polygon points="178 134, 171.5526 136.7259, 171.5526 131.2741" style="stroke: rgb(12%,35%,55%); stroke-linecap: butt; stroke-width: 1; fill: rgb(12%,35%,55%); fill-rule: evenodd;"/>
+			<path d="M 100,118 L 178,51 Z" style="stroke: rgb(12%,35%,55%); stroke-linecap: butt; stroke-width: 1.1;"/>
+			<polygon points="178 51, 174.8854 57.2689, 171.333 53.13328" style="stroke: rgb(12%,35%,55%); stroke-linecap: butt; stroke-width: 1; fill: rgb(12%,35%,55%); fill-rule: evenodd;"/>
+			<path d="M 244,160 L 244,187 Z" style="stroke: rgb(12%,35%,55%); stroke-linecap: butt; stroke-width: 1.1;"/>
+			<polygon points="244 187, 241.2741 180.5526, 246.7259 180.5526" style="stroke: rgb(12%,35%,55%); stroke-linecap: butt; stroke-width: 1; fill: rgb(12%,35%,55%); fill-rule: evenodd;"/>
+			<path d="M 244,105 L 244,78 Z" style="stroke: rgb(12%,35%,55%); stroke-linecap: butt; stroke-width: 1.1;"/>
+			<polygon points="244 78, 246.7259 84.44743, 241.2741 84.44743" style="stroke: rgb(12%,35%,55%); stroke-linecap: butt; stroke-width: 1; fill: rgb(12%,35%,55%); fill-rule: evenodd;"/>
+			<text x="253" y="173" style="font-family: Report; font-size: 8px;fill: rgb(32%,39%,45%); stroke:none;" transform="translate(0,346) scale(1,-1)">проверка</text>
+			<text x="253" y="87" style="font-family: Report; font-size: 8px;fill: rgb(32%,39%,45%); stroke:none;" transform="translate(0,174) scale(1,-1)">проводка</text>
+			<path d="M 185,78 L 151,78 Z" style="stroke: rgb(12%,35%,55%); stroke-linecap: butt; stroke-width: 0.8;"/>
+			<path d="M 151,78 L 151,202 Z" style="stroke: rgb(12%,35%,55%); stroke-linecap: butt; stroke-width: 0.8;"/>
+			<path d="M 151,202 L 178,202 Z" style="stroke: rgb(12%,35%,55%); stroke-linecap: butt; stroke-width: 1.1;"/>
+			<polygon points="178 202, 171.5526 204.7259, 171.5526 199.2741" style="stroke: rgb(12%,35%,55%); stroke-linecap: butt; stroke-width: 1; fill: rgb(12%,35%,55%); fill-rule: evenodd;"/>
+			<text x="142" y="160" style="font-family: Report; font-size: 8px;fill: rgb(32%,39%,45%); stroke:none;" transform="translate(0,320) scale(1,-1)">HTTP</text>
+		</g>
+	</g>
+</svg>

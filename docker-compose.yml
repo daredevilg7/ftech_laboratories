@@ -1,0 +1,91 @@
+services:
+  accounts:
+    build:
+      context: .
+      dockerfile: services/accounts/Dockerfile
+    environment:
+      DATABASE_URL: sqlite:////data/accounts.db
+      INTERNAL_API_TOKEN: ${INTERNAL_API_TOKEN:-lab-internal-only-not-a-secret}
+    ports: ["127.0.0.1:8001:8000"]
+    volumes: ["accounts_data:/data"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health', timeout=2)"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+  ledger:
+    build:
+      context: .
+      dockerfile: services/ledger/Dockerfile
+    environment:
+      DATABASE_URL: sqlite:////data/ledger.db
+      ACCOUNTS_SERVICE_URL: http://accounts:8000
+      REQUEST_TIMEOUT_SECONDS: ${REQUEST_TIMEOUT_SECONDS:-2}
+      INTERNAL_API_TOKEN: ${INTERNAL_API_TOKEN:-lab-internal-only-not-a-secret}
+      ENABLE_DEMO_SEED: ${ENABLE_DEMO_SEED:-true}
+    ports: ["127.0.0.1:8002:8000"]
+    volumes: ["ledger_data:/data"]
+    depends_on:
+      accounts: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health', timeout=2)"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+  transfers:
+    build:
+      context: .
+      dockerfile: services/transfers/Dockerfile
+    environment:
+      DATABASE_URL: sqlite:////data/transfers.db
+      ACCOUNTS_SERVICE_URL: http://accounts:8000
+      LEDGER_SERVICE_URL: http://ledger:8000
+      REQUEST_TIMEOUT_SECONDS: ${REQUEST_TIMEOUT_SECONDS:-2}
+      INTERNAL_API_TOKEN: ${INTERNAL_API_TOKEN:-lab-internal-only-not-a-secret}
+    ports: ["127.0.0.1:8003:8000"]
+    volumes: ["transfers_data:/data"]
+    depends_on:
+      accounts: {condition: service_healthy}
+      ledger: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health', timeout=2)"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+  web:
+    build:
+      context: .
+      dockerfile: services/web/Dockerfile
+    environment:
+      ACCOUNTS_SERVICE_URL: http://accounts:8000
+      LEDGER_SERVICE_URL: http://ledger:8000
+      TRANSFERS_SERVICE_URL: http://transfers:8000
+      INTERNAL_API_TOKEN: ${INTERNAL_API_TOKEN:-lab-internal-only-not-a-secret}
+    ports: ["127.0.0.1:8080:8000"]
+    depends_on:
+      transfers: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health', timeout=2)"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+  db-sync:
+    image: nginx:stable-alpine
+    entrypoint:
+      - /bin/sh
+      - -ec
+      - |
+        cp /opt/db-sync/crontab /etc/crontabs/root
+        chmod 600 /etc/crontabs/root
+        exec /bin/busybox crond -f -d 8 -c /etc/crontabs
+    restart: unless-stopped
+    depends_on:
+      web: {condition: service_healthy}
+    volumes:
+      - ./data:/snapshots
+      - ./scripts/db-sync.crontab:/opt/db-sync/crontab:ro
+      - ./scripts/sync_databases.sh:/opt/db-sync/sync_databases.sh:ro
+volumes:
+  accounts_data:
+  ledger_data:
+  transfers_data:

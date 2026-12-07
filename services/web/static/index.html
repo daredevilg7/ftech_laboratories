@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FinTech API</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/assets/style.css">
+  <script src="/assets/hints.js" defer></script>
+  <script src="/assets/app.js" defer></script>
+</head>
+<body>
+<header>
+  <h1>FinTech API</h1>
+  <div><a href="/database">Базы данных</a><button id="check-health" type="button">Проверить сервисы</button><button id="run-demo" type="button">Запустить учебный сценарий</button></div>
+</header>
+<p id="health" aria-live="polite">Проверка сервисов…</p>
+<div id="message" role="status" hidden></div>
+<main>
+  <nav id="methods" aria-label="Методы API"></nav>
+  <section class="content">
+    <h2 id="endpoint">Выберите метод</h2>
+    <form id="request-form">
+      <div class="fields">
+        <label id="id-field" hidden>ID<input id="entity-id" type="number" min="1" step="1" value="1"></label>
+        <label id="key-field" hidden>Idempotency-Key<input id="idempotency-key" maxlength="96"></label>
+      </div>
+      <label id="body-field" hidden>Тело запроса<textarea id="request-body" rows="10" spellcheck="false"></textarea></label>
+      <button type="submit" id="send">Отправить запрос</button>
+    </form>
+    <div class="response-heading"><h2>Ответ</h2><span id="response-status"></span></div>
+    <pre id="response-body" tabindex="0">Ответ появится после отправки запроса.</pre>
+    <details><summary>Отправленный запрос</summary><pre id="sent-request"></pre></details>
+    <section id="demo" hidden><h2>Результаты учебного сценария</h2><ol id="demo-results"></ol></section>
+    <section class="history"><h2>Последние запросы</h2><div class="table-scroll"><table><thead><tr><th>Метод</th><th>Путь</th><th>HTTP</th><th>Время</th><th></th></tr></thead><tbody id="history"></tbody></table></div></section>
+  </section>
+</main>
+</body>
+</html>

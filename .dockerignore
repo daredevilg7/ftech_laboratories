@@ -1,0 +1,9 @@
+.venv
+.pytest_cache
+__pycache__
+.git
+.env
+data
+data-local
+tmp
+output

@@ -1,0 +1,18 @@
+.sources { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 24px; }
+.sources label { margin-bottom: 6px; }
+.source-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.source-row input { flex: 1; min-width: 180px; margin: 0; }
+select { font: inherit; padding: 7px; border: 1px solid #bbb; border-radius: 2px; background: white; color: #222; }
+small { display: block; margin-top: 8px; color: #555; font-size: 13px; }
+#source-info { color: #555; font-size: 14px; margin: 22px 0; }
+main { grid-template-columns: 230px minmax(0, 1fr); }
+.table-heading { display: flex; gap: 16px; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+.table-heading h2 { margin: 0; }
+.data-scroll { max-height: 65vh; min-height: 100px; overflow: auto; border: 1px solid #ddd; }
+#data-table th { background: #f6f6f6; position: sticky; top: 0; white-space: nowrap; }
+#data-table td { white-space: pre-wrap; overflow-wrap: anywhere; min-width: 80px; max-width: 420px; font: 13px/1.5 ui-monospace, SFMono-Regular, Consolas, monospace; }
+#data-table td.null { color: #777; font-style: italic; }
+.pager { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin: 16px 0 24px; font-size: 14px; }
+.pager div { display: flex; gap: 8px; }
+@media (max-width: 900px) { .sources { grid-template-columns: 1fr; } }
+@media (max-width: 600px) { main { display: block; } .source-row { align-items: stretch; } .source-row select { width: 100%; } .pager { flex-wrap: wrap; } }
